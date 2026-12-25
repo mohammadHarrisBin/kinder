@@ -15,7 +15,7 @@ jobs:
           fetch-depth: 0
       - name: Fetch archive
         run: |
-          curl -sSL -o /tmp/site.tar.gz "https://tmpfiles.org/dl/wAAPPeGnUH7R/kinder-site.tar.gz"
+          curl -sSL -o /tmp/site.tar.gz "https://tmpfiles.org/dl/1798186951.d96ccffd810bd352/wAAPPeGnUH7R/kinder-site.tar.gz"
           echo "8f34f5c1e4e315bab02d1fa2de99d5492eb656497c7592af4809f322832ad280  /tmp/site.tar.gz" | sha256sum -c -
           rm -rf /tmp/src && mkdir -p /tmp/src && tar xzf /tmp/site.tar.gz -C /tmp/src
       - name: Apply
