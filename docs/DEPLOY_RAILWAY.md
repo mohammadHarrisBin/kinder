@@ -88,3 +88,10 @@ Restore: put the file back at `/data/kinder.db` on the volume and restart the se
 
 The same image runs site and bot together with a named volume; see `docker-compose.yml`
 and `docs/RUNBOOK.md`.
+
+## Files used by this deploy
+
+- `Dockerfile` (builds the site, copies `data/` for `/demo`, seeds the public rows)
+- `scripts/start-all.mjs` (site; bot only when `KINDER_BOT_SECRET` is set)
+- `scripts/db-seed-public.mjs` and `db/seed/public-seed.json` (public test rows)
+- `db/`, `config/`, `bot/`, `deployments/` (runtime files copied into the image)

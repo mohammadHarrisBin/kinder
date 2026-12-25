@@ -1,0 +1,23 @@
+# Render Blueprint: free web service (Docker) for the Kinder website + waitlist.
+# One-click deploy: Render Dashboard -> New -> Blueprint -> connect this repo -> Deploy Blueprint.
+# The bot is NOT started here (no KINDER_BOT_SECRET), so only the site runs.
+# The disk is ephemeral on the free plan. Without WAITLIST_DATABASE_URL the waitlist
+# is lost on restart or sleep; with it (free Neon Postgres, no card) it is durable.
+# See docs/DEPLOY_RENDER.md.
+services:
+  - type: web
+    name: kinder
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: KINDER_DB_PATH
+        value: /data/kinder.db
+      - key: BASE_SEPOLIA_RPC_URL
+        value: https://sepolia.base.org

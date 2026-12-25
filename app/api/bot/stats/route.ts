@@ -8,5 +8,5 @@ export const dynamic = "force-dynamic";
 export async function GET(req: NextRequest) {
   const auth = checkBotAuth(req);
   if (!auth.ok) return NextResponse.json({ error: auth.error }, { status: auth.status });
-  return NextResponse.json(botStats());
+  return NextResponse.json(await botStats());
 }

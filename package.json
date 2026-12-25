@@ -30,11 +30,13 @@
   "dependencies": {
     "ethers": "^6.13.4",
     "next": "^15.1.6",
+    "pg": "^8.23.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
     "playwright": "^1.49.1",

@@ -1,4 +1,5 @@
 import { getDb } from "./db";
+import { pgAddWaitlistEntry, pgWaitlistCount, waitlistStore } from "./waitlist";
 import type { Receipt, RegistryEntry, Stats } from "./types";
 
 // ---------------------------------------------------------------------------
@@ -267,17 +268,21 @@ export interface WaitlistEntry {
   createdAt: string;
 }
 
-export function waitlistCount(): number {
+// The waitlist lives in Postgres when WAITLIST_DATABASE_URL is set (durable on a
+// host with an ephemeral disk), and in the SQLite file otherwise.
+export async function waitlistCount(): Promise<number> {
+  if (waitlistStore() === "postgres") return pgWaitlistCount();
   const row = getDb().prepare("SELECT COUNT(*) AS count FROM waitlist").get() as { count: number };
   return Number(row.count);
 }
 
-export function addWaitlistEntry(input: {
+export async function addWaitlistEntry(input: {
   contact: string;
   contactType: "email" | "wallet";
   consentVersion: string;
   consentText: string;
-}): { added: boolean; count: number } {
+}): Promise<{ added: boolean; count: number }> {
+  if (waitlistStore() === "postgres") return pgAddWaitlistEntry(input);
   const db = getDb();
   const result = db
     .prepare(
@@ -286,7 +291,8 @@ export function addWaitlistEntry(input: {
        ON CONFLICT(contact) DO NOTHING`,
     )
     .run(input.contact, input.contactType, input.consentVersion, input.consentText, new Date().toISOString());
-  return { added: Number(result.changes) > 0, count: waitlistCount() };
+  const row = db.prepare("SELECT COUNT(*) AS count FROM waitlist").get() as { count: number };
+  return { added: Number(result.changes) > 0, count: Number(row.count) };
 }
 
 export function listWaitlist(): WaitlistEntry[] {
@@ -352,14 +358,14 @@ export function latestHeartbeat(): Heartbeat | null {
   };
 }
 
-export function botStats() {
+export async function botStats() {
   const db = getDb();
   const receipts = listReceipts();
   const registryActive = (db.prepare("SELECT COUNT(*) AS count FROM registry_entries WHERE active = 1").get() as { count: number }).count;
   return {
     stats: computeStats(receipts),
     registryActive: Number(registryActive),
-    waitlistCount: waitlistCount(),
+    waitlistCount: await waitlistCount(),
     latestHeartbeat: latestHeartbeat(),
   };
 }

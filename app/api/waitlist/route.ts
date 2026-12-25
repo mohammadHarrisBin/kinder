@@ -13,7 +13,11 @@ function bad(message: string, status = 400) {
 }
 
 export async function GET() {
-  return NextResponse.json({ count: waitlistCount() });
+  try {
+    return NextResponse.json({ count: await waitlistCount() });
+  } catch (err) {
+    return bad(`Waitlist storage is not available right now: ${err instanceof Error ? err.message : String(err)}`, 503);
+  }
 }
 
 export async function POST(req: NextRequest) {
@@ -48,12 +52,17 @@ export async function POST(req: NextRequest) {
 
   const owner = loadOwnerConfig();
   const consentText = waitlistConsentText(owner.projectName);
-  const result = addWaitlistEntry({
-    contact,
-    contactType,
-    consentVersion: WAITLIST_CONSENT_VERSION,
-    consentText,
-  });
+  let result: { added: boolean; count: number };
+  try {
+    result = await addWaitlistEntry({
+      contact,
+      contactType,
+      consentVersion: WAITLIST_CONSENT_VERSION,
+      consentText,
+    });
+  } catch (err) {
+    return bad(`Waitlist storage is not available right now: ${err instanceof Error ? err.message : String(err)}`, 503);
+  }
 
   return NextResponse.json(
     { ok: true, added: result.added, count: result.count, contactType },

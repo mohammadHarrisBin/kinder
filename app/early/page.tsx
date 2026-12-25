@@ -41,12 +41,16 @@ const PROOF = [
   },
 ];
 
-export default function EarlyPage() {
+export default async function EarlyPage() {
   const config = getPublicConfig();
   const name = config.projectName;
   const sharePct = config.refundShareBps / 100;
   const shareLabel = Number.isInteger(sharePct) ? String(sharePct) : sharePct.toFixed(2);
-  const count = waitlistCount();
+  // A waitlist storage problem must not take the page down.
+  const count = await waitlistCount().catch((err) => {
+    console.error("[early] waitlist count failed:", err instanceof Error ? err.message : String(err));
+    return 0;
+  });
 
   return (
     <div className="page">

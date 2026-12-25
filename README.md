@@ -13,9 +13,11 @@ Kinder is built for Base. It works with Aave v3 and Morpho lending positions, sw
 
 ## Deploy the site online (free)
 
-The website and waitlist can run online for free on Railway, which gives a small persistent volume for the SQLite database (free Render has no persistent disk, so the waitlist would be lost on restart). The bot stays off; only the site runs.
+The website can run online for free on Render's free web service with the `render.yaml` blueprint in this repo (Docker build, `/api/health` health check). The bot stays off; only the site runs.
 
-Steps, free-plan limits and backup notes: [docs/DEPLOY_RAILWAY.md](docs/DEPLOY_RAILWAY.md). In short: deploy this repo on Railway (it builds the `Dockerfile`), add a volume mounted at `/data`, and generate a public domain.
+Render's free disk is ephemeral, so the waitlist is stored in a free Neon Postgres database when `WAITLIST_DATABASE_URL` is set (the rest of the site stays on SQLite). Without it, waitlist signups do not survive a restart.
+
+Steps, free-plan limits and backup notes: [docs/DEPLOY_RENDER.md](docs/DEPLOY_RENDER.md).
 
 ## How it works
 
