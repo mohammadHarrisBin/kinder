@@ -40,7 +40,7 @@ What the site reports: `GET /api/health` has `"waitlistStore": "postgres"` or
 4. In Render: open the **kinder** service -> **Environment** -> **Add Environment
    Variable** -> key `WAITLIST_DATABASE_URL`, paste the connection string -> **Save**.
    Render redeploys the service.
-5. Check: `curl -s https://YOUR-APP.onrender.com/api/health` shows
+5. Check: `curl -s https://kinder-pfk3.onrender.com/api/health` shows
    `"waitlistStore":"postgres"`. On the first signup the site creates the `waitlist`
    table in that database.
 
@@ -49,14 +49,26 @@ on the next request. The data stays.
 
 ## One-time deploy (Blueprint)
 
+The site is already live at <https://kinder-pfk3.onrender.com> (service `kinder`,
+Blueprint `kinder`, free plan, region singapore).
+
 1. Sign in at <https://dashboard.render.com> (GitHub sign-in works).
 2. Click **New** -> **Blueprint**.
-3. Connect the repo **`mohammadHarrisBin/kinder`** (allow Render to read it if asked).
-4. Keep the name and branch `main`, leave **Blueprint Path** empty (`render.yaml` at
-   the repo root), click **Apply** / **Deploy Blueprint**.
+3. Paste the public repo URL **`https://github.com/mohammadHarrisBin/kinder`** in
+   **Public Git Repository** and click **Continue** (or connect GitHub and pick the
+   repo).
+4. Blueprint name `kinder`, branch `main`, **Blueprint Path** empty (`render.yaml` at
+   the repo root), click **Deploy Blueprint**.
 5. Wait for the first build (Docker). When it is live, open the service URL
-   `https://kinder-XXXX.onrender.com`.
+   `https://kinder-XXXX.onrender.com` (here `kinder-pfk3.onrender.com`).
 6. Set `WAITLIST_DATABASE_URL` as in the section above.
+
+## Update the live site
+
+This service was created from the public repo URL, so Render does not auto-deploy on
+push. After a push to `main`: open the **kinder** service -> **Manual Deploy** ->
+**Deploy latest commit**. Health check path is `/api/health`; the first check after a
+build can take a minute.
 
 The `render.yaml` has the free plan, Docker runtime, `/api/health` health check, and
 `BASE_SEPOLIA_RPC_URL` (the free public RPC). Do not add `KINDER_BOT_SECRET`,
@@ -74,10 +86,10 @@ The `render.yaml` has the free plan, Docker runtime, `/api/health` health check,
 ## Check the deployment
 
 ```bash
-curl -s https://YOUR-APP.onrender.com/api/health
+curl -s https://kinder-pfk3.onrender.com/api/health
 # {"ok":true,"status":"ok","database":"ok","waitlistStore":"postgres",...}
 
-curl -s https://YOUR-APP.onrender.com/api/waitlist
+curl -s https://kinder-pfk3.onrender.com/api/waitlist
 # {"count":N}
 ```
 

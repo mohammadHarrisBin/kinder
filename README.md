@@ -11,11 +11,15 @@ Kinder is built for Base. It works with Aave v3 and Morpho lending positions, sw
 > **Status: testnet only. Not audited. No real funds yet.**
 > The contracts are live on Base Sepolia (testnet). The full money path is proven on a local fork of Base Sepolia with real contracts and test funds. There is no mainnet deployment, so nothing is live with real money.
 
+## Live site
+
+**https://kinder-pfk3.onrender.com** - landing page, `/early` waitlist, `/registry`, `/demo`. Hosted on Render's free web service (testnet only, bot off, first visit after a quiet spell can take about a minute to wake).
+
 ## Deploy the site online (free)
 
-The website can run online for free on Render's free web service with the `render.yaml` blueprint in this repo (Docker build, `/api/health` health check). The bot stays off; only the site runs.
+The website runs online for free on Render's free web service with the `render.yaml` blueprint in this repo (Docker build, `/api/health` health check). The bot stays off; only the site runs.
 
-Render's free disk is ephemeral, so the waitlist is stored in a free Neon Postgres database when `WAITLIST_DATABASE_URL` is set (the rest of the site stays on SQLite). Without it, waitlist signups do not survive a restart.
+Render's free disk is ephemeral (lost on restart or sleep), so the waitlist is stored in a free Neon Postgres database when `WAITLIST_DATABASE_URL` is set (the rest of the site stays on SQLite). Without it, waitlist signups do not survive a restart. `GET /api/health` shows `waitlistStore` (`postgres` or `sqlite`).
 
 Steps, free-plan limits and backup notes: [docs/DEPLOY_RENDER.md](docs/DEPLOY_RENDER.md).
 
@@ -166,7 +170,7 @@ npm run deploy:base-sepolia
 npm run verify:base-sepolia
 ```
 
-There is also a `Dockerfile` and `docker-compose.yml` that run the site and the bot as one service with a persistent database volume. The Docker image was not built in the build workspace (no Docker there). When `KINDER_BOT_SECRET` is not set, the same image starts the website only and loads the public test rows into an empty database (`scripts/db-seed-public.mjs`).
+There is also a `Dockerfile` and `docker-compose.yml` that run the site and the bot as one service with a persistent database volume. When `KINDER_BOT_SECRET` is not set, the same image starts the website only and loads the public test rows into an empty database (`scripts/db-seed-public.mjs`).
 
 ## Repo layout
 
@@ -204,9 +208,11 @@ Done:
 - Base Sepolia deployment and one real test position watched by the bot in dry run.
 - Full money path proved on a Base Sepolia fork: Aave liquidation, Uniswap swap, flash loan repaid, 50% cashback paid in the same transaction.
 - Launch pack, explainer, metrics, name shortlist, and demo video.
+- Live website on Render free with waitlist, and a free Postgres option to keep signups.
 
 Next:
 
+- Turn on the durable waitlist (free Neon Postgres) so signups survive restarts.
 - Own Base Sepolia RPC URL instead of the rate-limited public one.
 - More test ETH for the bot wallet.
 - Fill in the Base Sepolia Morpho market to deploy `MorphoAdapter`.
