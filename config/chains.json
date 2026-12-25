@@ -1,0 +1,58 @@
+{
+  "31337": {
+    "chainId": 31337,
+    "name": "Local test chain",
+    "shortName": "Local",
+    "local": true,
+    "testnet": true,
+    "explorerUrl": "",
+    "rpcEnv": "LOCAL_RPC_URL",
+    "defaultRpcUrl": "http://127.0.0.1:8545",
+    "aaveV3Pool": ""
+  },
+  "84532": {
+    "chainId": 84532,
+    "name": "Base Sepolia",
+    "shortName": "Base Sepolia",
+    "local": false,
+    "testnet": true,
+    "explorerUrl": "https://sepolia.basescan.org",
+    "rpcEnv": "BASE_SEPOLIA_RPC_URL",
+    "defaultRpcUrl": "",
+    "aaveV3Pool": "0x8bAB6d1b75f19e9eD9fCe8b9BD338844fF79aE27"
+  },
+  "31338": {
+    "chainId": 31338,
+    "name": "Base Sepolia fork (local test)",
+    "shortName": "Fork test",
+    "local": false,
+    "testnet": true,
+    "fork": true,
+    "explorerUrl": "",
+    "rpcEnv": "BASE_SEPOLIA_FORK_RPC_URL",
+    "defaultRpcUrl": "",
+    "aaveV3Pool": "0x8bAB6d1b75f19e9eD9fCe8b9BD338844fF79aE27"
+  },
+  "8453": {
+    "chainId": 8453,
+    "name": "Base",
+    "shortName": "Base",
+    "local": false,
+    "testnet": false,
+    "explorerUrl": "https://basescan.org",
+    "rpcEnv": "BASE_RPC_URL",
+    "defaultRpcUrl": "",
+    "aaveV3Pool": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5"
+  },
+  "1": {
+    "chainId": 1,
+    "name": "Ethereum",
+    "shortName": "Ethereum",
+    "local": false,
+    "testnet": false,
+    "explorerUrl": "https://etherscan.io",
+    "rpcEnv": "ETHEREUM_RPC_URL",
+    "defaultRpcUrl": "",
+    "aaveV3Pool": "0x87870Bca3F3fD6335C3F4ce8392D69350B4fa4E2"
+  }
+}

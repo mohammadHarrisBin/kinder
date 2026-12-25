@@ -1,0 +1,42 @@
+{
+  "name": "kinder",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "KINDER_BOT_SECRET=${KINDER_BOT_SECRET:-kinder-local-dev-secret} next dev -p 3000 -H 0.0.0.0",
+    "build": "next build",
+    "start": "KINDER_BOT_SECRET=${KINDER_BOT_SECRET:-kinder-local-dev-secret} next start -p 3000 -H 0.0.0.0",
+    "typecheck": "tsc --noEmit",
+    "node": "cd contracts && npx hardhat node --hostname 127.0.0.1 --port 8545",
+    "node:fork": "cd contracts && HARDHAT_CHAIN_ID=31338 HARDHAT_FORK_URL=${HARDHAT_FORK_URL:-https://sepolia.base.org} npx hardhat node --hostname 127.0.0.1 --port 8546",
+    "fork:setup": "node scripts/fork-setup.mjs",
+    "fork:verify": "node scripts/fork-verify.mjs",
+    "deploy:local": "npm --prefix contracts run deploy:local",
+    "deploy:base-sepolia": "npm --prefix contracts run deploy:base-sepolia",
+    "verify:base-sepolia": "node scripts/verify-base-sepolia.mjs",
+    "e2e:base-sepolia": "node scripts/e2e-base-sepolia.mjs",
+    "test:contracts": "npm --prefix contracts test",
+    "test:bot": "node --test bot/test/*.test.mjs",
+    "start:all": "node scripts/start-all.mjs",
+    "bot": "node bot/src/index.js",
+    "db:migrate": "node scripts/db-migrate.mjs",
+    "db:seed": "node scripts/db-seed.mjs",
+    "demo": "node scripts/demo.mjs",
+    "demo:morpho": "node scripts/demo-morpho.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "dependencies": {
+    "ethers": "^6.13.4",
+    "next": "^15.1.6",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^19.0.2",
+    "@types/react-dom": "^19.0.2",
+    "playwright": "^1.49.1",
+    "typescript": "^5.7.2"
+  }
+}

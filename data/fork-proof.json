@@ -1,0 +1,148 @@
+{
+  "recordedAt": "2026-12-22T11:25:44.593Z",
+  "forkChainId": 31338,
+  "forkRpc": "http://127.0.0.1:8546",
+  "forkBlock": 75084153,
+  "note": "Local fork of Base Sepolia. Not a public testnet transaction. On the fork only, the Aave pool admin raised the WBTC supply cap (175 to 200 WBTC, the testnet cap was full) and lowered the WBTC oracle price through AaveOracle.setAssetSources with a MockAggregator.",
+  "liquidator": "0xA2F62DE90A95719448ac74F5bAf9710caaA96664",
+  "owner": "0x75501dE95EdA8bbf352Df9B1b0f92eF65B54E91c",
+  "pool": "0x8bAB6d1b75f19e9eD9fCe8b9BD338844fF79aE27",
+  "collateralAsset": "0x54114591963CF60EF3aA63bEfD6eC263D98145a4",
+  "debtAsset": "0xba50Cd2A20f6DA35D788639E581bca8d0B5d4D5f",
+  "wbtcPriceBefore": "4547760443484",
+  "wbtcPriceAfter": "4343111223528",
+  "mockAggregator": "0x755dEa229D942584B144F7A7645600aa9EFc2d30",
+  "adminTxs": {
+    "setSupplyCap": "0x67b9539b861968d7430743d470a5eebf57f26192aefc3c7f81327418485b643a",
+    "setAssetSources": "0xddf6caa1ccaf00a0c8f8fd6afaa4b59333af83139e6364b3878f7d7a305ece68"
+  },
+  "ownerUsdcBefore": "400000000",
+  "liquidatorUsdcBefore": "0",
+  "positions": [
+    {
+      "kind": "large",
+      "label": "large loan over $2,000 (50% close)",
+      "borrower": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "registryEntryId": "e9fd19fdbbead1af9408521f",
+      "collateralAmount": "6000000",
+      "healthFactorBeforeDrop": "1023522520818435796",
+      "healthFactorAfterDrop": "977464006937629727",
+      "usdcDebtBefore": "2213222492",
+      "wbtcCollateral": "6000000",
+      "borrowerUsdcBefore": "0",
+      "borrowerWbtcBefore": "98000000",
+      "closeKind": "50% close (large loan)",
+      "liquidationTxHash": "0xbfac390532509841f0f661457677c4e6199b47e6813d91791d533d2907c078eb",
+      "liquidationBlock": 75084164,
+      "gasUsed": "746715",
+      "gasPriceWei": "1001014717",
+      "gasCostWei": "747472704404655",
+      "gasCostEth": "0.000747472704404655",
+      "event": {
+        "borrower": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+        "keeper": "0x75501dE95EdA8bbf352Df9B1b0f92eF65B54E91c",
+        "market": "0x972959822720005299Fb393CBa14756eE299dD38",
+        "collateralAsset": "0x54114591963CF60EF3aA63bEfD6eC263D98145a4",
+        "debtAsset": "0xba50Cd2A20f6DA35D788639E581bca8d0B5d4D5f",
+        "debtRepaid": "1106611245",
+        "collateralSeized": "2662041",
+        "profit": "114692238",
+        "refund": "57346119",
+        "ownerFee": "57346119"
+      },
+      "balancesAfter": {
+        "borrowerUsdc": "2270568609",
+        "borrowerWbtc": "92000000",
+        "debtAfter": "1106611276"
+      },
+      "deltas": {
+        "borrowerUsdcBeforeLiquidation": "2213222490",
+        "borrowerUsdc": "57346119",
+        "borrowerWbtc": "-6000000"
+      },
+      "checks": {
+        "status1": true,
+        "refundIsHalfOfProfit": true,
+        "refundPlusFeeEqualsProfit": true,
+        "borrowerReceivedRefundInSameTx": true,
+        "receiptMatchesEvent": true,
+        "fullClose": true,
+        "fullCloseRepaidAtLeastDebtBefore": true,
+        "partialCloseLeftDebt": true,
+        "partialCloseIsHalf": true
+      },
+      "receiptSaved": true,
+      "receiptExplorerUrl": null
+    },
+    {
+      "kind": "small",
+      "label": "small loan under $2,000 (100% close)",
+      "borrower": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "registryEntryId": "67f3143d2ee9b050b90124a9",
+      "collateralAmount": "2000000",
+      "healthFactorBeforeDrop": "1023522521273493567",
+      "healthFactorAfterDrop": "977464007817367925",
+      "usdcDebtBefore": "737740830",
+      "wbtcCollateral": "2000000",
+      "borrowerUsdcBefore": "0",
+      "borrowerWbtcBefore": "2000000",
+      "closeKind": "100% close (small loan)",
+      "liquidationTxHash": "0x8e890de1cd0bc2e5f805d63ede8aea1af2aefbad5ed25de61e6a6c5bd5b2f685",
+      "liquidationBlock": 75084165,
+      "gasUsed": "737596",
+      "gasPriceWei": "1000891035",
+      "gasCostWei": "738253223851860",
+      "gasCostEth": "0.00073825322385186",
+      "event": {
+        "borrower": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+        "keeper": "0x75501dE95EdA8bbf352Df9B1b0f92eF65B54E91c",
+        "market": "0x972959822720005299Fb393CBa14756eE299dD38",
+        "collateralAsset": "0x54114591963CF60EF3aA63bEfD6eC263D98145a4",
+        "debtAsset": "0xba50Cd2A20f6DA35D788639E581bca8d0B5d4D5f",
+        "debtRepaid": "737740840",
+        "collateralSeized": "1774695",
+        "profit": "71304442",
+        "refund": "35652221",
+        "ownerFee": "35652221"
+      },
+      "balancesAfter": {
+        "borrowerUsdc": "773393050",
+        "borrowerWbtc": "0",
+        "debtAfter": "0"
+      },
+      "deltas": {
+        "borrowerUsdcBeforeLiquidation": "737740829",
+        "borrowerUsdc": "35652221",
+        "borrowerWbtc": "-2000000"
+      },
+      "checks": {
+        "status1": true,
+        "refundIsHalfOfProfit": true,
+        "refundPlusFeeEqualsProfit": true,
+        "borrowerReceivedRefundInSameTx": true,
+        "receiptMatchesEvent": true,
+        "fullClose": true,
+        "fullCloseRepaidAtLeastDebtBefore": true,
+        "partialCloseLeftDebt": true,
+        "partialCloseIsHalf": true
+      },
+      "receiptSaved": true,
+      "receiptExplorerUrl": null
+    }
+  ],
+  "verifiedAt": "2026-12-22T11:30:14.523Z",
+  "totals": {
+    "refund": "92998340",
+    "ownerFee": "92998340",
+    "ownerUsdcBefore": "400000000",
+    "ownerUsdcAfter": "492998340",
+    "ownerUsdcDelta": "92998340",
+    "liquidatorUsdcBefore": "0",
+    "liquidatorUsdcAfter": "0",
+    "liquidatorUsdcDelta": "0"
+  },
+  "globalChecks": {
+    "ownerReceivedAllFees": true,
+    "liquidatorKeptNothing": true
+  }
+}

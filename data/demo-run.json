@@ -1,0 +1,77 @@
+{
+  "kind": "aave-v3",
+  "title": "Aave v3",
+  "subtitle": "Mock Aave v3 Pool, mock flash lender and mock router on the local test chain.",
+  "recordedAt": "2026-12-22T08:09:58.400Z",
+  "network": {
+    "chainId": 31337,
+    "name": "Local test chain (Hardhat)"
+  },
+  "honest": "Recorded on the local test chain with mock tokens. No real money. The same contracts, adapters and bot steps run on Base Sepolia with real Aave v3 and Uniswap v3.",
+  "borrower": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+  "liquidator": "0xa513E6E4b8f2a923D98304ec87F64353C4D5C853",
+  "market": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+  "swapRouter": "0xCf7Ed3AccA5a467e9e704C703E8D87F634fB0Fc9",
+  "tokens": {
+    "collateral": {
+      "symbol": "mWETH",
+      "decimals": 18
+    },
+    "debt": {
+      "symbol": "mUSDC",
+      "decimals": 18
+    }
+  },
+  "shareBps": 5000,
+  "start": {
+    "collateralAmount": "10.0",
+    "debtAmount": "12000.0",
+    "collateralPriceUsd": "2000.00",
+    "healthFactor": "1.375"
+  },
+  "drop": {
+    "collateralPriceUsd": "1432.73",
+    "healthFactor": "0.985"
+  },
+  "safety": {
+    "dryRun": {
+      "debtToCover": "6000.0",
+      "minSwapOutput": "6003.0",
+      "sent": false
+    },
+    "paused": {
+      "healthChecks": 0,
+      "sent": false
+    },
+    "perTxCap": {
+      "debtToCover": "6000.0",
+      "cap": "5999.999999999999999999",
+      "skipped": true
+    },
+    "dailyCap": {
+      "usedToday": "0.0",
+      "debtToCover": "6000.0",
+      "cap": "5999.999999999999999999",
+      "skipped": true
+    }
+  },
+  "transaction": {
+    "txHash": "0xe48756eae035ee24d9acc172f683bd541715a272dd136f9856eeead8fe410046",
+    "blockNumber": 27,
+    "debtToCover": "6000.0",
+    "debtRepaid": "6000.0",
+    "collateralSeized": "4.606598984771573604",
+    "minSwapOutput": "6003.0",
+    "swappedOut": "6580.199999999999999909",
+    "flashLoan": "6000.0",
+    "flashLoanPremium": "3.0",
+    "owed": "6003.0",
+    "profit": "577.199999999999999909",
+    "refund": "288.599999999999999954",
+    "ownerFee": "288.599999999999999955"
+  },
+  "after": {
+    "healthFactor": "1.063",
+    "estimatedRefund": "144.3"
+  }
+}

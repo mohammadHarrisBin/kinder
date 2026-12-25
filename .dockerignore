@@ -1,0 +1,21 @@
+# Keep the image small and never bake secrets or local data into it.
+node_modules
+.next
+contracts/node_modules
+contracts/artifacts
+contracts/cache
+logs
+registry/*.db
+registry/*.db-wal
+registry/*.db-shm
+registry/data
+screenshots
+data
+marketing
+docs
+.env
+.env.local
+.env.production
+.git
+tsconfig.tsbuildinfo
+next-env.d.ts

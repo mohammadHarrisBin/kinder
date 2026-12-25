@@ -1,0 +1,99 @@
+{
+  "projectName": "Kinder",
+  "ownerAddress": "",
+  "refundShareBps": 5000,
+  "maxRefundShareBps": 9000,
+  "minProfitWei": "0",
+  "bot": {
+    "name": "kinder-bot",
+    "intervalMs": 15000,
+    "minProfitWei": "0",
+    "minNetProfitWei": "500000",
+    "paused": false,
+    "dryRun": false,
+    "cooldownMs": 600000,
+    "maxPerTxWei": "250000000000000000000000",
+    "maxDailyVolumeWei": "1000000000000000000000000"
+  },
+  "mock": {
+    "liquidationBonusBps": 1000,
+    "closeFactorBps": 5000,
+    "ltvBps": 8000,
+    "liquidationThresholdBps": 8250,
+    "swapFeeBps": 30,
+    "flashLoanFeeBps": 5,
+    "collateralPriceUsd": "2000",
+    "debtPriceUsd": "1"
+  },
+  "networks": {
+    "84532": {
+      "name": "Base Sepolia",
+      "weth": "0x4200000000000000000000000000000000000006",
+      "aaveV3Pool": "0x8bAB6d1b75f19e9eD9fCe8b9BD338844fF79aE27",
+      "aaveDataProvider": "0xBc9f5b7E248451CdD7cA54e717a2BFe1F32b566b",
+      "aaveOracle": "0x943b0dE18d4abf4eF02A85912F8fc07684C141dF",
+      "uniswapV3Router": "0x94cC0AaC535CCDB3C01d6787D6413C739ae12bc4",
+      "uniswapV3Quoter": "0xC5290058841028F1614F3A6F0F5816cAd0df5E27",
+      "swapFeeTier": 500,
+      "maxSlippageBps": 300,
+      "closeFactorBps": 5000,
+      "flashLoanFeeBps": 5,
+      "useATokenPath": false,
+      "morpho": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+      "morphoIrm": "0x46415998764C29aB2a25CbeA6254146D50D22687",
+      "morphoMarket": {
+        "loanToken": "",
+        "collateralToken": "",
+        "oracle": "",
+        "lltv": "",
+        "closeFactorBps": 5000
+      }
+    },
+    "31338": {
+      "name": "Base Sepolia fork (local test)",
+      "weth": "0x4200000000000000000000000000000000000006",
+      "aaveV3Pool": "0x8bAB6d1b75f19e9eD9fCe8b9BD338844fF79aE27",
+      "aaveDataProvider": "0xBc9f5b7E248451CdD7cA54e717a2BFe1F32b566b",
+      "aaveOracle": "0x943b0dE18d4abf4eF02A85912F8fc07684C141dF",
+      "uniswapV3Router": "0x94cC0AaC535CCDB3C01d6787D6413C739ae12bc4",
+      "uniswapV3Quoter": "0xC5290058841028F1614F3A6F0F5816cAd0df5E27",
+      "swapFeeTier": 500,
+      "maxSlippageBps": 300,
+      "closeFactorBps": 5000,
+      "flashLoanFeeBps": 5,
+      "useATokenPath": false,
+      "morpho": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+      "morphoIrm": "0x46415998764C29aB2a25CbeA6254146D50D22687",
+      "morphoMarket": {
+        "loanToken": "",
+        "collateralToken": "",
+        "oracle": "",
+        "lltv": "",
+        "closeFactorBps": 5000
+      }
+    },
+    "8453": {
+      "name": "Base",
+      "weth": "0x4200000000000000000000000000000000000006",
+      "aaveV3Pool": "0xA238Dd80C259a72e81d7e4664a9801593F98d1c5",
+      "aaveDataProvider": "",
+      "aaveOracle": "",
+      "uniswapV3Router": "0x2626664c2603336E57B271c5C0b26F421741e481",
+      "uniswapV3Quoter": "0x3d4e44Eb1374240CE5F1B871ab261CD16335B76a",
+      "swapFeeTier": 500,
+      "maxSlippageBps": 300,
+      "closeFactorBps": 5000,
+      "flashLoanFeeBps": 5,
+      "useATokenPath": false,
+      "morpho": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
+      "morphoIrm": "0x46415998764C29aB2a25CbeA6254146D50D22687",
+      "morphoMarket": {
+        "loanToken": "",
+        "collateralToken": "",
+        "oracle": "",
+        "lltv": "",
+        "closeFactorBps": 5000
+      }
+    }
+  }
+}
