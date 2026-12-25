@@ -35,7 +35,7 @@ COPY deployments ./deployments
 COPY data ./data
 COPY db ./db
 COPY bot ./bot
-COPY scripts/start-all.mjs scripts/db-seed-public.mjs ./scripts/
+COPY scripts/start-all.mjs scripts/db-seed-public.mjs scripts/db-lib.mjs ./scripts/
 RUN mkdir -p /data && chown -R node:node /app /data
 USER node
 VOLUME ["/data"]
