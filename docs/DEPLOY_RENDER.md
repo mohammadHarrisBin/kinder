@@ -33,6 +33,11 @@ What the site reports: `GET /api/health` has `"waitlistStore": "postgres"` or
 
 ### Set up the free durable waitlist (about 2 minutes, no card)
 
+Done for the live service: project `kinder-waitlist` (region Singapore, Free plan), and
+`WAITLIST_DATABASE_URL` is set in Render's **kinder** service. `/api/health` reports
+`"waitlistStore":"postgres"`. The steps below are kept for a rebuild or a second
+service.
+
 1. Open <https://neon.com>, click **Sign up** and use **Continue with GitHub**.
 2. Create a project (any name; pick a region near Singapore if offered).
 3. Copy the **connection string** (it starts with `postgresql://` and includes
@@ -45,7 +50,9 @@ What the site reports: `GET /api/health` has `"waitlistStore": "postgres"` or
    table in that database.
 
 Neon's free plan: 0.5 GB storage, no credit card, compute sleeps when idle and wakes
-on the next request. The data stays.
+on the next request. The data stays. If the Neon account's only organization is managed
+by Vercel, project creation there is blocked; create a Free organization first (account
+menu -> **Create organization** -> **Free** plan).
 
 ## One-time deploy (Blueprint)
 
@@ -61,7 +68,8 @@ Blueprint `kinder`, free plan, region singapore).
    the repo root), click **Deploy Blueprint**.
 5. Wait for the first build (Docker). When it is live, open the service URL
    `https://kinder-XXXX.onrender.com` (here `kinder-pfk3.onrender.com`).
-6. Set `WAITLIST_DATABASE_URL` as in the section above.
+6. Set `WAITLIST_DATABASE_URL` as in the section above (already set on the live
+   `kinder` service).
 
 ## Update the live site
 

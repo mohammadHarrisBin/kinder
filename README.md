@@ -13,13 +13,13 @@ Kinder is built for Base. It works with Aave v3 and Morpho lending positions, sw
 
 ## Live site
 
-**https://kinder-pfk3.onrender.com** - landing page, `/early` waitlist, `/registry`, `/demo`. Hosted on Render's free web service (testnet only, bot off, first visit after a quiet spell can take about a minute to wake).
+**https://kinder-pfk3.onrender.com** - landing page, `/early` waitlist, `/registry`, `/demo`. Hosted on Render's free web service (testnet only, bot off, first visit after a quiet spell can take about a minute to wake). Waitlist signups are stored in a free Neon Postgres database, so they survive restarts and redeploys.
 
 ## Deploy the site online (free)
 
 The website runs online for free on Render's free web service with the `render.yaml` blueprint in this repo (Docker build, `/api/health` health check). The bot stays off; only the site runs.
 
-Render's free disk is ephemeral (lost on restart or sleep), so the waitlist is stored in a free Neon Postgres database when `WAITLIST_DATABASE_URL` is set (the rest of the site stays on SQLite). Without it, waitlist signups do not survive a restart. `GET /api/health` shows `waitlistStore` (`postgres` or `sqlite`).
+Render's free disk is ephemeral (lost on restart or sleep), so the live site stores the waitlist in a free Neon Postgres database (project `kinder-waitlist`, Singapore, Free plan, no card) through `WAITLIST_DATABASE_URL` set in Render. The rest of the site stays on SQLite. Without `WAITLIST_DATABASE_URL`, the code falls back to SQLite as before, and waitlist signups do not survive a restart. `GET /api/health` shows `waitlistStore` (`postgres` or `sqlite`; the live site reports `postgres`).
 
 Steps, free-plan limits and backup notes: [docs/DEPLOY_RENDER.md](docs/DEPLOY_RENDER.md).
 
@@ -208,11 +208,10 @@ Done:
 - Base Sepolia deployment and one real test position watched by the bot in dry run.
 - Full money path proved on a Base Sepolia fork: Aave liquidation, Uniswap swap, flash loan repaid, 50% cashback paid in the same transaction.
 - Launch pack, explainer, metrics, name shortlist, and demo video.
-- Live website on Render free with waitlist, and a free Postgres option to keep signups.
+- Live website on Render free with waitlist stored in free Neon Postgres (signups survive restarts and redeploys); SQLite remains the fallback when `WAITLIST_DATABASE_URL` is unset.
 
 Next:
 
-- Turn on the durable waitlist (free Neon Postgres) so signups survive restarts.
 - Own Base Sepolia RPC URL instead of the rate-limited public one.
 - More test ETH for the bot wallet.
 - Fill in the Base Sepolia Morpho market to deploy `MorphoAdapter`.
