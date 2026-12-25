@@ -3,23 +3,27 @@
 // Site first; the bot starts after the site answers /api/health.
 // If either process exits, the other one is stopped and this script exits non-zero
 // so Docker (restart: unless-stopped) starts a clean container again.
+//
+// Website-only mode: when KINDER_BOT_SECRET is not set, the bot is not started and
+// only the site runs (used on a free host such as Railway, where the bot stays off).
 import fs from "node:fs";
 import path from "node:path";
 import { spawn } from "node:child_process";
+import { seedPublic } from "./db-seed-public.mjs";
 
 const ROOT = process.cwd();
 const PORT = process.env.PORT || "3000";
 const HEALTH_URL = `http://127.0.0.1:${PORT}/api/health`;
 const children = new Set();
 let stopping = false;
+const botEnabled = Boolean(process.env.KINDER_BOT_SECRET);
 
 function log(message) {
   console.log(`[start-all] ${message}`);
 }
 
-if (!process.env.KINDER_BOT_SECRET) {
-  log("ERROR: KINDER_BOT_SECRET is not set. Put it in .env.production (see .env.production.example).");
-  process.exit(1);
+if (!botEnabled) {
+  log("KINDER_BOT_SECRET is not set: starting the website only (bot stays off).");
 }
 
 // Make sure the folder for the SQLite file exists (Docker volume /data).
@@ -105,6 +109,20 @@ async function waitForSite(timeoutMs = 90_000) {
 }
 
 async function main() {
+  // On a fresh disk (new volume, new host) the database has no rows yet. Load the
+  // public test rows so the landing receipts, status and health look right. Existing
+  // rows (waitlist signups, receipts, registry entries) are kept.
+  try {
+    const seeded = seedPublic();
+    if (!seeded.skipped) {
+      log(
+        `public seed: registry +${seeded.registry}, receipts +${seeded.receipts}, heartbeats +${seeded.heartbeats}`,
+      );
+    }
+  } catch (err) {
+    log(`WARNING: public seed failed: ${err instanceof Error ? err.message : String(err)}`);
+  }
+
   log(`starting site on :${PORT} (db=${dbPath})`);
   start("site", [path.join(ROOT, "node_modules", "next", "dist", "bin", "next"), "start", "-p", PORT, "-H", "0.0.0.0"]);
 
@@ -112,6 +130,10 @@ async function main() {
   if (!siteUp) {
     log(`ERROR: site did not answer ${HEALTH_URL} in time.`);
     shutdown(1);
+    return;
+  }
+  if (!botEnabled) {
+    log("site is healthy; bot is off (no KINDER_BOT_SECRET)");
     return;
   }
   log("site is healthy; starting bot");

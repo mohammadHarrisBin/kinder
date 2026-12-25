@@ -32,9 +32,10 @@ COPY --from=builder /app/.next ./.next
 COPY next.config.mjs ./next.config.mjs
 COPY config ./config
 COPY deployments ./deployments
+COPY data ./data
 COPY db ./db
 COPY bot ./bot
-COPY scripts/start-all.mjs ./scripts/start-all.mjs
+COPY scripts/start-all.mjs scripts/db-seed-public.mjs ./scripts/
 RUN mkdir -p /data && chown -R node:node /app /data
 USER node
 VOLUME ["/data"]

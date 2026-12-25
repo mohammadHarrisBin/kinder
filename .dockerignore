@@ -10,7 +10,6 @@ registry/*.db-wal
 registry/*.db-shm
 registry/data
 screenshots
-data
 marketing
 docs
 .env
