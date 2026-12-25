@@ -3,7 +3,8 @@
 # The bot is NOT started here (no KINDER_BOT_SECRET), so only the site runs.
 # The disk is ephemeral on the free plan. Without WAITLIST_DATABASE_URL the waitlist
 # is lost on restart or sleep; with it (free Neon Postgres, no card) it is durable.
-# See docs/DEPLOY_RENDER.md.
+# WAITLIST_DATABASE_URL has sync: false: the value is set in the Render dashboard (never
+# in this repo) and a Blueprint sync keeps the dashboard value. See docs/DEPLOY_RENDER.md.
 services:
   - type: web
     name: kinder
@@ -21,3 +22,5 @@ services:
         value: /data/kinder.db
       - key: BASE_SEPOLIA_RPC_URL
         value: https://sepolia.base.org
+      - key: WAITLIST_DATABASE_URL
+        sync: false
