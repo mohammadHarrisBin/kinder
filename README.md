@@ -11,6 +11,12 @@ Kinder is built for Base. It works with Aave v3 and Morpho lending positions, sw
 > **Status: testnet only. Not audited. No real funds yet.**
 > The contracts are live on Base Sepolia (testnet). The full money path is proven on a local fork of Base Sepolia with real contracts and test funds. There is no mainnet deployment, so nothing is live with real money.
 
+## Deploy the site online (free)
+
+The website and waitlist can run online for free on Railway, which gives a small persistent volume for the SQLite database (free Render has no persistent disk, so the waitlist would be lost on restart). The bot stays off; only the site runs.
+
+Steps, free-plan limits and backup notes: [docs/DEPLOY_RAILWAY.md](docs/DEPLOY_RAILWAY.md). In short: deploy this repo on Railway (it builds the `Dockerfile`), add a volume mounted at `/data`, and generate a public domain.
+
 ## How it works
 
 1. **Register your position.** Connect a wallet on the registry page and sign a short consent message. No deposit, no gas, no token approval. Only positions you register are watched.
@@ -158,7 +164,7 @@ npm run deploy:base-sepolia
 npm run verify:base-sepolia
 ```
 
-There is also a `Dockerfile` and `docker-compose.yml` that run the site and the bot as one service with a persistent database volume. They were written and syntax-checked only, not built here.
+There is also a `Dockerfile` and `docker-compose.yml` that run the site and the bot as one service with a persistent database volume. The Docker image was not built in the build workspace (no Docker there). When `KINDER_BOT_SECRET` is not set, the same image starts the website only and loads the public test rows into an empty database (`scripts/db-seed-public.mjs`).
 
 ## Repo layout
 

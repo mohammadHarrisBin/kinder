@@ -1,0 +1,99 @@
+{
+  "note": "Public, non-personal rows the deployed site shows on a fresh database: the Base Sepolia test position, the three fork-test receipts, and the last bot heartbeat. No waitlist entries. Loaded with INSERT OR IGNORE by scripts/db-seed-public.mjs.",
+  "registry_entries": [
+    {
+      "id": "d68785f17078ea10ce85380f",
+      "wallet": "0x75501dE95EdA8bbf352Df9B1b0f92eF65B54E91c",
+      "chain_id": 84532,
+      "protocol": "aave-v3",
+      "market": "0x8bAB6d1b75f19e9eD9fCe8b9BD338844fF79aE27",
+      "collateral_asset": "0xba50Cd2A20f6DA35D788639E581bca8d0B5d4D5f",
+      "debt_asset": "0x0a215D8ba66387DCA84B284D18c3B4ec3de6E54a",
+      "market_id": "",
+      "consent_version": "kinder-registry-v1",
+      "consent_text": "Kinder registry consent (kinder-registry-v1)\n\nI ask Kinder to watch this lending position and claim cashback for it.\n\nWallet: 0x75501dE95EdA8bbf352Df9B1b0f92eF65B54E91c\nNetwork: Base Sepolia (84532)\nProtocol: Aave v3\nMarket: 0x8bAB6d1b75f19e9eD9fCe8b9BD338844fF79aE27\nCollateral asset: 0xba50Cd2A20f6DA35D788639E581bca8d0B5d4D5f\nDebt asset: 0x0a215D8ba66387DCA84B284D18c3B4ec3de6E54a\nMarket id: (none)\n\nOnly this position gets cashback. Kinder may liquidate it when it is unhealthy.\nKinder refunds 50% of its liquidation profit to my wallet.\nI can remove this position at any time.",
+      "signature": "0x429e688840f3e576dd1c1b5b597b6a127bea0ba55394bab745525aa8a42982c327ee39555b3033aa37ccb2749df847848cada91fed6df984b8786a598029ca521b",
+      "active": 1,
+      "created_at": "2026-12-22T08:59:25.121Z",
+      "updated_at": "2026-12-22T08:59:25.123Z"
+    }
+  ],
+  "receipts": [
+    {
+      "tx_hash": "0x68cbf1f394a1ea4382503be5600b53f018c830368279cf2f91ec0d4087494500",
+      "log_index": 31,
+      "chain_id": 31338,
+      "block_number": 75062270,
+      "borrower": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "keeper": "0x75501dE95EdA8bbf352Df9B1b0f92eF65B54E91c",
+      "protocol": "aave-v3",
+      "market": "0x972959822720005299Fb393CBa14756eE299dD38",
+      "debt_asset": "0xba50Cd2A20f6DA35D788639E581bca8d0B5d4D5f",
+      "debt_symbol": "USDC",
+      "debt_decimals": 6,
+      "collateral_asset": "0x54114591963CF60EF3aA63bEfD6eC263D98145a4",
+      "collateral_symbol": "WBTC",
+      "debt_repaid": "1103178224",
+      "collateral_seized": "2662041",
+      "profit": "118126975",
+      "refund": "59063487",
+      "owner_fee": "59063488",
+      "explorer_url": null,
+      "created_at": "2026-12-22T10:13:22.619Z"
+    },
+    {
+      "tx_hash": "0xbfac390532509841f0f661457677c4e6199b47e6813d91791d533d2907c078eb",
+      "log_index": 31,
+      "chain_id": 31338,
+      "block_number": 75084164,
+      "borrower": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+      "keeper": "0x75501dE95EdA8bbf352Df9B1b0f92eF65B54E91c",
+      "protocol": "aave-v3",
+      "market": "0x972959822720005299Fb393CBa14756eE299dD38",
+      "debt_asset": "0xba50Cd2A20f6DA35D788639E581bca8d0B5d4D5f",
+      "debt_symbol": "USDC",
+      "debt_decimals": 6,
+      "collateral_asset": "0x54114591963CF60EF3aA63bEfD6eC263D98145a4",
+      "collateral_symbol": "WBTC",
+      "debt_repaid": "1106611245",
+      "collateral_seized": "2662041",
+      "profit": "114692238",
+      "refund": "57346119",
+      "owner_fee": "57346119",
+      "explorer_url": null,
+      "created_at": "2026-12-22T11:27:30.241Z"
+    },
+    {
+      "tx_hash": "0x8e890de1cd0bc2e5f805d63ede8aea1af2aefbad5ed25de61e6a6c5bd5b2f685",
+      "log_index": 32,
+      "chain_id": 31338,
+      "block_number": 75084165,
+      "borrower": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+      "keeper": "0x75501dE95EdA8bbf352Df9B1b0f92eF65B54E91c",
+      "protocol": "aave-v3",
+      "market": "0x972959822720005299Fb393CBa14756eE299dD38",
+      "debt_asset": "0xba50Cd2A20f6DA35D788639E581bca8d0B5d4D5f",
+      "debt_symbol": "USDC",
+      "debt_decimals": 6,
+      "collateral_asset": "0x54114591963CF60EF3aA63bEfD6eC263D98145a4",
+      "collateral_symbol": "WBTC",
+      "debt_repaid": "737740840",
+      "collateral_seized": "1774695",
+      "profit": "71304442",
+      "refund": "35652221",
+      "owner_fee": "35652221",
+      "explorer_url": null,
+      "created_at": "2026-12-22T11:27:32.886Z"
+    }
+  ],
+  "bot_heartbeats": [
+    {
+      "id": 792,
+      "bot_name": "kinder-bot",
+      "chain_id": null,
+      "status": "alive",
+      "detail": "dryRun=true positions=1 liquidated=0 would=0 skipped=0 errors=0",
+      "created_at": "2026-12-22T13:00:00.084Z"
+    }
+  ]
+}
